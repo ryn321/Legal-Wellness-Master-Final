@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Scale, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const pathname = usePathname();
 
     const navLinks = [
         { name: 'Home', href: '/' },
@@ -16,6 +18,10 @@ const Navbar = () => {
         { name: 'Insights', href: '/news' },
         { name: 'Contact', href: '/contact' },
     ];
+
+    const isActive = (href: string) => {
+        return pathname === href || (href !== '/' && pathname?.startsWith(href + '/'));
+    };
 
     const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -38,10 +44,10 @@ const Navbar = () => {
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="text-white/80 hover:text-accent font-medium transition-colors text-sm uppercase tracking-wider relative group"
+                            className={`font-medium transition-colors text-sm uppercase tracking-wider relative group ${isActive(link.href) ? 'text-accent' : 'text-white/80 hover:text-accent'}`}
                         >
                             {link.name}
-                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full" />
+                            <span className={`absolute -bottom-1 left-0 h-0.5 bg-accent transition-all ${isActive(link.href) ? 'w-full' : 'w-0 group-hover:w-full'}`} />
                         </Link>
                     ))}
                     <Link
@@ -85,7 +91,7 @@ const Navbar = () => {
                                     <Link
                                         href={link.href}
                                         onClick={() => setIsOpen(false)}
-                                        className="text-2xl font-bold text-white hover:text-accent transition-colors uppercase tracking-widest py-2 px-4 block"
+                                        className={`text-2xl font-bold transition-colors uppercase tracking-widest py-2 px-4 block ${isActive(link.href) ? 'text-accent' : 'text-white hover:text-accent'}`}
                                     >
                                         {link.name}
                                     </Link>
