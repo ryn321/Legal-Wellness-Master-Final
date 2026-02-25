@@ -30,8 +30,14 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
         suppressHydrationWarning
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] px-6 py-3 bg-accent text-white rounded-full font-bold shadow-2xl transition-all"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        <main className="flex-grow pt-20">
+        <main id="main-content" className="flex-grow pt-20 outline-none" tabIndex={-1}>
           {children}
         </main>
         <Footer />
