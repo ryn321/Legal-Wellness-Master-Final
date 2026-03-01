@@ -65,18 +65,18 @@ export default function ContactPage() {
                         <form className="space-y-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label htmlFor="name" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Name</label>
-                                    <input type="text" id="name" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="John Doe" />
+                                    <label htmlFor="name" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Name <span className="text-accent" aria-hidden="true">*</span></label>
+                                    <input required type="text" id="name" name="name" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="John Doe" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label htmlFor="email" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Email</label>
-                                    <input type="email" id="email" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="john@example.com" />
+                                    <label htmlFor="email" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Email <span className="text-accent" aria-hidden="true">*</span></label>
+                                    <input required type="email" id="email" name="email" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="john@example.com" />
                                 </div>
                             </div>
 
                             <div className="space-y-2">
                                 <label htmlFor="subject" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Subject</label>
-                                <select id="subject" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors">
+                                <select id="subject" name="subject" className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors">
                                     <option value="general">General Inquiry</option>
                                     <option value="consultation">Request Consultation</option>
                                     <option value="consumer">Consumer Matter</option>
@@ -85,12 +85,15 @@ export default function ContactPage() {
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="message" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Message</label>
-                                <textarea id="message" rows={5} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="How can we help you?"></textarea>
+                                <label htmlFor="message" className="text-sm font-bold text-gray-300 uppercase tracking-wide">Message <span className="text-accent" aria-hidden="true">*</span></label>
+                                <textarea required id="message" name="message" rows={5} className="w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="How can we help you?"></textarea>
                             </div>
 
-                            <button type="button" className="w-full bg-gradient-to-r from-accent to-yellow-600 text-white font-bold py-4 rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 uppercase tracking-wide flex items-center justify-center gap-2">
-                                Send Message <Send className="w-5 h-5" />
+                            <button
+                                type="submit"
+                                className="w-full bg-gradient-to-r from-accent to-yellow-600 text-white font-bold py-4 rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 uppercase tracking-wide flex items-center justify-center gap-2"
+                            >
+                                Send Message <Send className="w-5 h-5" aria-hidden="true" />
                             </button>
                         </form>
                     </div>
