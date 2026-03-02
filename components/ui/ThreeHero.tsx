@@ -1,4 +1,4 @@
-import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Points, PointMaterial, Float } from '@react-three/drei';
 // @ts-expect-error - maath types may not be fully resolved in this environment
@@ -35,8 +35,31 @@ function GoldenParticles(props: Record<string, unknown>) {
 
 
 export default function ThreeHero() {
+    const [isVisible, setIsVisible] = useState(true);
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsVisible(entry.isIntersecting);
+            },
+            { threshold: 0.1 }
+        );
+
+        const currentRef = containerRef.current;
+        if (currentRef) {
+            observer.observe(currentRef);
+        }
+
+        return () => {
+            if (currentRef) {
+                observer.unobserve(currentRef);
+            }
+        };
+    }, []);
+
     return (
-        <div className="absolute inset-0 z-0 bg-primary">
+        <div ref={containerRef} className="absolute inset-0 z-0 bg-primary">
             {/* Background Image Layer - Preserving the user's approved image */}
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-gradient-to-br from-[#061037] via-[#0a1a5c] to-[#040b29]" />
@@ -52,7 +75,11 @@ export default function ThreeHero() {
             </div>
 
             <div className="absolute inset-0 z-10 w-full h-full opacity-80">
-                <Canvas camera={{ position: [0, 0, 1] }}>
+                <Canvas
+                    camera={{ position: [0, 0, 1] }}
+                    frameloop={isVisible ? 'always' : 'never'}
+                    dpr={[1, 2]}
+                >
                     <Float speed={1} rotationIntensity={0.5} floatIntensity={0.5}>
                         <GoldenParticles />
                     </Float>
